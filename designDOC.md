@@ -174,36 +174,35 @@ Constant-time tag comparison	Python hmac.compare_digest
         All multibyte integer fields will use big-endian byte order.
     
     2. Understand each field
-    
-    Magic bytes:    A fixed identifier, for example FTEXTENC, that identifies files created by our application.
-    
-    Version:    Initially 1. This allows us to change the file format in future without breaking older encrypted files.
-    
-    KDF ID:    Identifies the key derivation algorithm. We'll assign a fixed identifier to PBKDF2-HMAC-SHA256.
+        
+        Magic bytes:    A fixed identifier, for example FTEXTENC, that identifies files created by our application.
+        
+        Version:    Initially 1. This allows us to change the file format in future without breaking older encrypted files.
+        
+        KDF ID:    Identifies the key derivation algorithm. We'll assign a fixed identifier to PBKDF2-HMAC-SHA256.
 
-    Iterations:    Stores the PBKDF2 iteration count so the decryption process uses the same parameters as encryption.
+        Iterations:    Stores the PBKDF2 iteration count so the decryption process uses the same parameters as encryption.
 
-    Salt:    Random 16-byte value generated using secrets.
+        Salt:    Random 16-byte value generated using secrets.
 
-    IV:    Random 16-byte value generated for AES-CBC.
+        IV:    Random 16-byte value generated for AES-CBC.
 
-    Ciphertext length:    Stores the number of ciphertext bytes. This helps us locate the authentication tag reliably.
+        Ciphertext length:    Stores the number of ciphertext bytes. This helps us locate the authentication tag reliably.
 
-    HMAC tag:    A 32-byte authentication tag generated using HMAC-SHA256.
+        HMAC tag:    A 32-byte authentication tag generated using HMAC-SHA256.
     
     3. Which fields should HMAC authenticate?
-    This is an important design decision.
-    We will authenticate:
-    - Magic bytes
-    - Version
-    - KDF ID
-    - Iteration count
-    - Salt
-    - IV
-    - Ciphertext length
-    - Ciphertext
-    In other words, everything except the HMAC tag itself.
-    This prevents an attacker from changing not just the encrypted content but also the metadata that controls how decryption works.
+        We will authenticate:
+        - Magic bytes
+        - Version
+        - KDF ID
+        - Iteration count
+        - Salt
+        - IV
+        - Ciphertext length
+        - Ciphertext
+        In other words, everything except the HMAC tag itself.
+        This prevents an attacker from changing not just the encrypted content but also the metadata that controls how decryption works.
 
     4. Why store the salt if it isn't secret?
         Suppose two users encrypt files using the same password.
