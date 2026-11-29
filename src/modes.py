@@ -1,3 +1,5 @@
+from aes import encrypt_block,decrypt_block
+
 def pad(data: bytes) -> bytes:
     padding_length = 16 - (len(data) % 16)
     padding = bytes([padding_length] * padding_length)

@@ -15,8 +15,3 @@ def hmac_sha256(key: bytes, message: bytes) -> bytes:
     inner_hash = sha256(i_key_pad + message)
 
     return sha256(o_key_pad + inner_hash)
-
-key = bytes.fromhex("0b" * 20)
-message = b"Hi There"
-
-print(hmac_sha256(key, message).hex())

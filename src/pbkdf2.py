@@ -42,15 +42,3 @@ def pbkdf2_hmac_sha256(
         derived_key += t
 
     return derived_key[:dklen]
-
-password = b"password"
-salt = b"salt"
-
-result = pbkdf2_hmac_sha256(password, salt, 1, 32)
-
-print(result.hex())
-
-actual = pbkdf2_hmac_sha256(b"password", b"salt", 1000, 64)
-expected = hashlib.pbkdf2_hmac("sha256", b"password", b"salt", 1000, dklen=64)
-
-print(actual == expected)

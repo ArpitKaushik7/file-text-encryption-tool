@@ -95,16 +95,3 @@ def sha256(message: bytes) -> bytes:
     for block in blocks:
         H = compress_block(block, H)
     return b"".join(h.to_bytes(4, byteorder="big") for h in H)
-
-print(sha256(b"").hex())
-# e3b0c44298fc1c149afbf4c8996fb924
-# 27ae41e4649b934ca495991b7852b855
-
-print(sha256(b"abc").hex())
-# ba7816bf8f01cfea414140de5dae2223
-# b00361a396177a9cb410ff61f20015ad
-
-test_message = b"a" * 1000
-
-print(sha256(test_message).hex())
-print(hashlib.sha256(test_message).hexdigest())

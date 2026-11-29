@@ -54,13 +54,11 @@ def subBytes(state: list):
             row = byte >> 4
             col = byte & 15
             state[i][j] = s_box[row][col]
-    print("SubBytes state:", state)
     return state
 
 def shiftRows(state: list):
     for i in range(1, 4):
         state[i] = state[i][i:] + state[i][:i]
-    print("ShiftRows state:", state)
     return state
 
 def xtime(a: int):
@@ -150,13 +148,6 @@ def encrypt_block(block: bytes, key: bytes):
         raise ValueError("AES block must be 16 bytes")
 
     round_keys = key_expansion(key)
-    for i in range(15):
-        print(f"Round {i}:")
-        print(bytes(
-            round_keys[i][row][col]
-            for col in range(4)
-            for row in range(4)
-        ).hex())
     state = initialize_state(block)
 
     # Initial round
@@ -262,12 +253,3 @@ key = bytes.fromhex(
     "603deb1015ca71be2b73aef0857d7781"
     "1f352c073b6108d72d9810a30914dff4"
 )
-
-plaintext = bytes.fromhex("6bc1bee22e409f96e93d7e117393172a")
-
-ciphertext = encrypt_block(plaintext, key)
-decrypted = decrypt_block(ciphertext, key)
-
-print("Ciphertext:", ciphertext.hex())
-print("Decrypted:", decrypted.hex())
-print("Match:", decrypted == plaintext)
